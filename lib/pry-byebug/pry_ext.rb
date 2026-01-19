@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "byebug/processors/pry_processor"
+require "pry-byebug/byebug_frame_patch"
 
 class << Pry::REPL
   alias start_without_pry_byebug start
