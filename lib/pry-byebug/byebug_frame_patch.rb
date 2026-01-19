@@ -5,8 +5,6 @@
 # In Ruby 3.4, certain core methods have been removed or changed, causing
 # NameError when trying to access them via Module#instance_method.
 # This patch catches those errors and returns an empty array for parameters.
-#
-# See: https://github.com/deivid-rodriguez/byebug/issues/XX
 module Byebug
   # Monkey-patch for Frame class to add Ruby 3.4+ compatibility
   class Frame
@@ -14,7 +12,7 @@ module Byebug
 
     # Overrides the original c_args method to handle Ruby 3.4+ compatibility
     def c_args
-      return [] unless _self.to_s != "main"
+      return [] if _self.to_s == "main"
 
       _class.instance_method(_method).parameters
     rescue NameError
